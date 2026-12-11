@@ -1,0 +1,30 @@
+# Feature record. The skills append to the lists below; they never edit or remove an entry.
+# Current stage = the stage of the last entry under events.
+# Stages, in order: initiated, requirement, planning, development, testing, closed.
+feature: core
+title: Crothos core backend (platform, access control, market brief)
+repo_key: crothos/backend
+
+events:
+  - stage: initiated
+    at: 2026-11-09
+    by: owner
+    note: Personal modular Spring Boot backend; first module is the daily US and Bursa market brief.
+  - stage: requirement
+    at: 2026-11-09
+    by: owner
+    note: Approved spec, migrated from Crothos docs/requirements.md.
+  - stage: planning
+    at: 2026-11-09
+    by: owner
+    note: Approved plan, migrated from Crothos docs/plan.md.
+  - stage: development
+    at: 2026-12-12
+    by: claude
+    note: Records migrated to polaris-kb. No plan step done yet.
+
+changes: []
+
+steps: []
+
+artifacts: []
