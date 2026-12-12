@@ -1,7 +1,7 @@
 # Feature record. The skills append to the lists below; they never edit or remove an entry.
 # Current stage = the stage of the last entry under events.
 # Stages, in order: initiated, requirement, planning, development, testing, closed.
-feature: core
+feature: 2026-11-09-core
 title: Crothos core backend (platform, access control, market brief)
 repo_key: crothos/backend
 
@@ -27,6 +27,9 @@ changes:
   - at: 2026-12-12
     what: plan.md "How to use this plan", items 6 and 7.
     why: The polaris backend-guide skill now runs the review and ticks the step.
+  - at: 2026-12-13
+    what: Folder renamed from core to 2026-11-09-core.
+    why: Feature folders are now named by start date and summary. The short name is still core.
 
 steps: []
 
