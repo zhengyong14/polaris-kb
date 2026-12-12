@@ -17,8 +17,8 @@ This plan contains no code, by design (rule 1 in the Crothos backend rules (pola
 3. Read the listed note tabs. Your notes use Boot 3 examples, which apply directly.
 4. Write the listed tests first, then the code until they pass.
 5. Check the **Done when** items.
-6. Ask Claude to review if you want. Claude points out problems in words.
-7. Go through the pre-commit list (section 12 of the Crothos backend rules (polaris `rules/crothos/backend/_CLAUDE.md`)), commit, tick the box.
+6. Say "step X done". Claude runs the build, reviews the code (and any migration) in words, and saves the review.
+7. Go through the pre-commit list (section 12 of the Crothos backend rules (polaris `rules/crothos/backend/_CLAUDE.md`)), commit, then say "committed". Claude records the commit and ticks the box.
 
 Use one branch per phase, `feature/<phase-name>`, merged to `main` when the phase is done. Each step is one commit.
 

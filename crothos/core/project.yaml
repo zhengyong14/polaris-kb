@@ -23,7 +23,10 @@ events:
     by: claude
     note: Records migrated to polaris-kb. No plan step done yet.
 
-changes: []
+changes:
+  - at: 2026-12-12
+    what: plan.md "How to use this plan", items 6 and 7.
+    why: The polaris backend-guide skill now runs the review and ticks the step.
 
 steps: []
 
