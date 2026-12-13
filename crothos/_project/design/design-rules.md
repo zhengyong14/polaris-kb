@@ -9,16 +9,22 @@ The look is **Dusk, plum and coral** (chosen by the owner, 2026-12-13). The valu
 | `page` | plum `#1f1530` | Behind everything, inside inputs, and text on accent |
 | `panel` | violet `#35264d` | Boxes that hold content |
 | `ink` | lavender white `#f0e9fa` | Words and numbers |
-| `accent` | coral `#ff9275` | What you click, and what needs you |
+| `accent` | coral `#ff9275` | What you click, where you are, and how far along |
+| `good` | mint `#7fe0b0` | Up, passed, saved |
+| `bad` | rose `#ff5f7e` | Down, failed, form errors |
 | `quiet` | softer ink | Help text, table headings |
 | `edge` | softer ink | Borders of inputs and outlined buttons |
 | `line` | softer ink | Table rows and dividers |
-| `soft` | softer ink | "Passed" tag, disabled button |
+| `soft` | softer ink | Disabled button or input, hover |
 
-- These four colours on every page. No feature gets its own.
+- These colours on every page. No feature gets its own.
 - At most one panel filled with accent on a page.
 - One main (accent) button in each area. Other buttons are outlined.
-- Good and bad are told by a word and a sign (✓, !, ▲, ▼), never by red and green.
+- `good` and `bad` only show a result. Never use them for a button, a link, a panel or decoration, and never use `accent` to say something failed.
+- A sign always goes with them (✓, !, ▲, ▼), because some people can't tell red from green.
+- Up is `good` and down is `bad`, the same for US and Bursa. No change is `ink` with no sign.
+- Only the change gets the colour. The price or total beside it stays `ink`.
+- On a panel filled with accent, everything stays `page`, results too: `good` and `bad` can't be read on coral.
 - Text reads at 4.5:1 or better against what is behind it.
 - Dark only.
 

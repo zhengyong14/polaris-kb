@@ -13,11 +13,15 @@
   --drop-shadow-*: initial;
   --blur-*: initial;
 
-  /* The four colours */
+  /* The four main colours */
   --color-page: #1f1530;
   --color-panel: #35264d;
   --color-ink: #f0e9fa;
   --color-accent: #ff9275;
+
+  /* Only for results: good or up, bad or down */
+  --color-good: #7fe0b0;
+  --color-bad: #ff5f7e;
 
   /* Softer mixes of ink. Not new colours. */
   --color-quiet: color-mix(in srgb, var(--color-ink) 78%, transparent);

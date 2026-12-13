@@ -22,6 +22,8 @@
     --color-panel: #35264d;
     --color-ink: #f0e9fa;
     --color-accent: #ff9275;
+    --color-good: #7fe0b0;
+    --color-bad: #ff5f7e;
     --color-quiet: color-mix(in srgb, #f0e9fa 78%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       --color-quiet: color-mix(in srgb, var(--color-ink) 78%, transparent);
@@ -369,8 +371,14 @@
   .border-accent {
     border-color: var(--color-accent);
   }
+  .border-bad {
+    border-color: var(--color-bad);
+  }
   .border-edge {
     border-color: var(--color-edge);
+  }
+  .border-good {
+    border-color: var(--color-good);
   }
   .border-line {
     border-color: var(--color-line);
@@ -380,6 +388,12 @@
   }
   .bg-accent {
     background-color: var(--color-accent);
+  }
+  .bg-bad {
+    background-color: var(--color-bad);
+  }
+  .bg-good {
+    background-color: var(--color-good);
   }
   .bg-page {
     background-color: var(--color-page);
@@ -471,6 +485,12 @@
   }
   .text-accent {
     color: var(--color-accent);
+  }
+  .text-bad {
+    color: var(--color-bad);
+  }
+  .text-good {
+    color: var(--color-good);
   }
   .text-page {
     color: var(--color-page);
@@ -784,7 +804,7 @@
         <h2 class="text-heading font-semibold">Panel</h2>
         <div>
           <p class="text-figure font-semibold tabular-nums">1,642.18</p>
-          <p>Bursa ▼ 0.37%</p>
+          <p>Bursa <span class="text-bad font-semibold whitespace-nowrap">▼ 0.37%</span></p>
         </div>
         <p class="text-small text-quiet">Updated at 7:00</p>
       </section>
@@ -829,25 +849,25 @@
         <h2 class="text-heading font-semibold">Status tag</h2>
         <div class="flex flex-wrap gap-3">
           <!-- component: status-tag, good -->
-          <span class="inline-flex items-center min-h-7 px-3 rounded-full bg-soft text-small font-semibold whitespace-nowrap">✓ Passed</span>
+          <span class="inline-flex items-center min-h-7 px-3 rounded-full bg-good text-page text-small font-semibold whitespace-nowrap">✓ Passed</span>
           <!-- end status-tag -->
-          <!-- component: status-tag, needs you -->
-          <span class="inline-flex items-center min-h-7 px-3 rounded-full bg-accent text-page text-small font-semibold whitespace-nowrap">! Failed</span>
+          <!-- component: status-tag, bad -->
+          <span class="inline-flex items-center min-h-7 px-3 rounded-full bg-bad text-page text-small font-semibold whitespace-nowrap">! Failed</span>
           <!-- end status-tag -->
           <!-- component: status-tag, neutral -->
           <span class="inline-flex items-center min-h-7 px-3 rounded-full border border-edge text-small font-semibold whitespace-nowrap">Not run</span>
           <!-- end status-tag -->
         </div>
         <h2 class="text-heading font-semibold">Alert</h2>
-        <!-- component: alert, needs you -->
-        <div role="alert" class="flex items-center justify-between gap-4 rounded-control border border-accent px-4">
-          <p class="py-3">! The daily brief failed at 7:00</p>
+        <!-- component: alert, bad -->
+        <div role="alert" class="flex items-center justify-between gap-4 rounded-control border border-bad px-4">
+          <p class="py-3"><span class="text-bad font-semibold">!</span> The daily brief failed at 7:00</p>
           <a href="#" class="inline-flex items-center min-h-11 text-accent font-semibold whitespace-nowrap hover:underline underline-offset-4">View run</a>
         </div>
         <!-- end alert -->
         <!-- component: alert, good -->
-        <div role="status" class="flex items-center rounded-control bg-soft px-4">
-          <p class="py-3">✓ Watchlist saved</p>
+        <div role="status" class="flex items-center rounded-control border border-good px-4">
+          <p class="py-3"><span class="text-good font-semibold">✓</span> Watchlist saved</p>
         </div>
         <!-- end alert -->
       </section>
@@ -864,8 +884,8 @@
         <!-- component: input, error -->
         <div class="flex flex-col gap-2">
           <label for="email" class="font-semibold">Email</label>
-          <input id="email" type="email" value="kim@" aria-invalid="true" aria-describedby="email-error" class="w-full min-h-12 px-4 rounded-control border-2 border-accent bg-page">
-          <p id="email-error" class="text-small text-accent font-semibold">! Enter a full email address, like name@example.com</p>
+          <input id="email" type="email" value="kim@" aria-invalid="true" aria-describedby="email-error" class="w-full min-h-12 px-4 rounded-control border-2 border-bad bg-page">
+          <p id="email-error" class="text-small text-bad font-semibold">! Enter a full email address, like name@example.com</p>
         </div>
         <!-- end input -->
         <!-- component: input, disabled -->
@@ -928,19 +948,19 @@
                 <th scope="row" class="h-14 pr-3 font-semibold">1155</th>
                 <td class="pr-3">Bursa</td>
                 <td class="pr-3 text-right">10.42</td>
-                <td class="text-right whitespace-nowrap">▲ 0.58%</td>
+                <td class="text-right whitespace-nowrap text-good font-semibold">▲ 0.58%</td>
               </tr>
               <tr class="border-t border-line">
                 <th scope="row" class="h-14 pr-3 font-semibold">NVDA</th>
                 <td class="pr-3">New York</td>
                 <td class="pr-3 text-right">188.20</td>
-                <td class="text-right whitespace-nowrap">▲ 2.31%</td>
+                <td class="text-right whitespace-nowrap text-good font-semibold">▲ 2.31%</td>
               </tr>
               <tr class="border-t border-line">
                 <th scope="row" class="h-14 pr-3 font-semibold">AAPL</th>
                 <td class="pr-3">New York</td>
                 <td class="pr-3 text-right">241.75</td>
-                <td class="text-right whitespace-nowrap">▼ 0.44%</td>
+                <td class="text-right whitespace-nowrap text-bad font-semibold">▼ 0.44%</td>
               </tr>
             </tbody>
           </table>
