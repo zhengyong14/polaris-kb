@@ -7,6 +7,7 @@ The knowledge base for projects driven by the [polaris](https://github.com/zheng
 ```
 <project>/
   _project/          notes for the whole project (ideas, deployment)
+    design/          the project's theme, design rules and shared components
   YYYY-MM-DD-<name>/ one feature, e.g. 2026-11-09-core
     project.yaml     stage machine: events, changes, steps, artifacts
     requirement.md

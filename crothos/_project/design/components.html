@@ -1,0 +1,1023 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crothos components</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap">
+<style data-theme>
+/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --spacing: 0.25rem;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --default-font-family: var(--font-sans);
+    --color-page: #1f1530;
+    --color-panel: #35264d;
+    --color-ink: #f0e9fa;
+    --color-accent: #ff9275;
+    --color-quiet: color-mix(in srgb, #f0e9fa 78%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --color-quiet: color-mix(in srgb, var(--color-ink) 78%, transparent);
+    }
+    --color-edge: color-mix(in srgb, #f0e9fa 52%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --color-edge: color-mix(in srgb, var(--color-ink) 52%, transparent);
+    }
+    --color-line: color-mix(in srgb, #f0e9fa 18%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --color-line: color-mix(in srgb, var(--color-ink) 18%, transparent);
+    }
+    --color-soft: color-mix(in srgb, #f0e9fa 14%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --color-soft: color-mix(in srgb, var(--color-ink) 14%, transparent);
+    }
+    --font-sans: "Sora", system-ui, sans-serif;
+    --text-figure: 2.75rem;
+    --text-figure--line-height: 1.1;
+    --text-figure--letter-spacing: -0.03em;
+    --text-title: 2.25rem;
+    --text-title--line-height: 1.2;
+    --text-title--letter-spacing: -0.03em;
+    --text-title-phone: 1.75rem;
+    --text-title-phone--line-height: 1.2;
+    --text-title-phone--letter-spacing: -0.03em;
+    --text-heading: 1.25rem;
+    --text-heading--line-height: 1.3;
+    --text-heading--letter-spacing: -0.02em;
+    --text-body: 1rem;
+    --text-body--line-height: 1.5;
+    --text-small: 0.875rem;
+    --text-small--line-height: 1.45;
+    --radius-panel: 1.75rem;
+    --radius-control: 1rem;
+    --radius-tick: 0.5rem;
+  }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type="button"], [type="reset"], [type="submit"]), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden="until-found"])) {
+    display: none !important;
+  }
+}
+@layer utilities {
+  .fixed {
+    position: fixed;
+  }
+  .inset-x-0 {
+    inset-inline: 0px;
+  }
+  .bottom-0 {
+    bottom: 0px;
+  }
+  .mr-3 {
+    margin-right: calc(var(--spacing) * 3);
+  }
+  .ml-auto {
+    margin-left: auto;
+  }
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .hidden {
+    display: none;
+  }
+  .inline-flex {
+    display: inline-flex;
+  }
+  .table {
+    display: table;
+  }
+  .size-6 {
+    width: calc(var(--spacing) * 6);
+    height: calc(var(--spacing) * 6);
+  }
+  .size-28 {
+    width: calc(var(--spacing) * 28);
+    height: calc(var(--spacing) * 28);
+  }
+  .h-3 {
+    height: calc(var(--spacing) * 3);
+  }
+  .h-14 {
+    height: calc(var(--spacing) * 14);
+  }
+  .h-full {
+    height: 100%;
+  }
+  .min-h-7 {
+    min-height: calc(var(--spacing) * 7);
+  }
+  .min-h-11 {
+    min-height: calc(var(--spacing) * 11);
+  }
+  .min-h-12 {
+    min-height: calc(var(--spacing) * 12);
+  }
+  .min-h-14 {
+    min-height: calc(var(--spacing) * 14);
+  }
+  .w-full {
+    width: 100%;
+  }
+  .min-w-0 {
+    min-width: 0px;
+  }
+  .flex-1 {
+    flex: 1;
+  }
+  .shrink-0 {
+    flex-shrink: 0;
+  }
+  .border-collapse {
+    border-collapse: collapse;
+  }
+  .-rotate-90 {
+    rotate: calc(90deg * -1);
+  }
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  .tick {
+    appearance: none;
+    &:checked {
+      background: var(--color-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M5 11.5l4 4 8-9' fill='none' stroke='%231f1530' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 20px no-repeat;
+      border-color: var(--color-accent);
+    }
+  }
+  .flex-col {
+    flex-direction: column;
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .items-start {
+    align-items: flex-start;
+  }
+  .justify-between {
+    justify-content: space-between;
+  }
+  .justify-center {
+    justify-content: center;
+  }
+  .gap-1 {
+    gap: var(--spacing);
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
+  }
+  .gap-5 {
+    gap: calc(var(--spacing) * 5);
+  }
+  .self-start {
+    align-self: flex-start;
+  }
+  .overflow-hidden {
+    overflow: hidden;
+  }
+  .overflow-x-auto {
+    overflow-x: auto;
+  }
+  .rounded-control {
+    border-radius: var(--radius-control);
+  }
+  .rounded-full {
+    border-radius: calc(infinity * 1px);
+  }
+  .rounded-panel {
+    border-radius: var(--radius-panel);
+  }
+  .rounded-tick {
+    border-radius: var(--radius-tick);
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-2 {
+    border-style: var(--tw-border-style);
+    border-width: 2px;
+  }
+  .border-t {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 1px;
+  }
+  .border-t-4 {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 4px;
+  }
+  .border-accent {
+    border-color: var(--color-accent);
+  }
+  .border-edge {
+    border-color: var(--color-edge);
+  }
+  .border-line {
+    border-color: var(--color-line);
+  }
+  .border-page {
+    border-color: var(--color-page);
+  }
+  .bg-accent {
+    background-color: var(--color-accent);
+  }
+  .bg-page {
+    background-color: var(--color-page);
+  }
+  .bg-panel {
+    background-color: var(--color-panel);
+  }
+  .bg-soft {
+    background-color: var(--color-soft);
+  }
+  .stroke-accent {
+    stroke: var(--color-accent);
+  }
+  .stroke-page {
+    stroke: var(--color-page);
+  }
+  .p-5 {
+    padding: calc(var(--spacing) * 5);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .px-4 {
+    padding-inline: calc(var(--spacing) * 4);
+  }
+  .px-5 {
+    padding-inline: calc(var(--spacing) * 5);
+  }
+  .px-7 {
+    padding-inline: calc(var(--spacing) * 7);
+  }
+  .py-3 {
+    padding-block: calc(var(--spacing) * 3);
+  }
+  .pt-5 {
+    padding-top: calc(var(--spacing) * 5);
+  }
+  .pt-7 {
+    padding-top: calc(var(--spacing) * 7);
+  }
+  .pr-3 {
+    padding-right: calc(var(--spacing) * 3);
+  }
+  .pb-3 {
+    padding-bottom: calc(var(--spacing) * 3);
+  }
+  .pb-28 {
+    padding-bottom: calc(var(--spacing) * 28);
+  }
+  .text-left {
+    text-align: left;
+  }
+  .text-right {
+    text-align: right;
+  }
+  .text-figure {
+    font-size: var(--text-figure);
+    line-height: var(--tw-leading, var(--text-figure--line-height));
+    letter-spacing: var(--tw-tracking, var(--text-figure--letter-spacing));
+  }
+  .text-heading {
+    font-size: var(--text-heading);
+    line-height: var(--tw-leading, var(--text-heading--line-height));
+    letter-spacing: var(--tw-tracking, var(--text-heading--letter-spacing));
+  }
+  .text-title-phone {
+    font-size: var(--text-title-phone);
+    line-height: var(--tw-leading, var(--text-title-phone--line-height));
+    letter-spacing: var(--tw-tracking, var(--text-title-phone--letter-spacing));
+  }
+  .text-small {
+    font-size: var(--text-small);
+    line-height: var(--tw-leading, var(--text-small--line-height));
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .font-medium {
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+  }
+  .font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .whitespace-nowrap {
+    white-space: nowrap;
+  }
+  .text-accent {
+    color: var(--color-accent);
+  }
+  .text-page {
+    color: var(--color-page);
+  }
+  .text-quiet {
+    color: var(--color-quiet);
+  }
+  .tabular-nums {
+    --tw-numeric-spacing: tabular-nums;
+    font-variant-numeric: var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, );
+  }
+  .underline {
+    text-decoration-line: underline;
+  }
+  .underline-offset-4 {
+    text-underline-offset: 4px;
+  }
+  .ring {
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .outline-3 {
+    outline-style: var(--tw-outline-style);
+    outline-width: 3px;
+  }
+  .outline-offset-3 {
+    outline-offset: 3px;
+  }
+  .outline-ink {
+    outline-color: var(--color-ink);
+  }
+  @media (hover: hover) {
+    .hover\:bg-panel:hover {
+      background-color: var(--color-panel);
+    }
+    .hover\:bg-soft:hover {
+      background-color: var(--color-soft);
+    }
+    .hover\:underline:hover {
+      text-decoration-line: underline;
+    }
+  }
+  @media (width >= 48rem) {
+    .tablet\:flex {
+      display: flex;
+    }
+    .tablet\:hidden {
+      display: none;
+    }
+    .tablet\:p-7 {
+      padding: calc(var(--spacing) * 7);
+    }
+    .tablet\:px-7 {
+      padding-inline: calc(var(--spacing) * 7);
+    }
+    .tablet\:pb-9 {
+      padding-bottom: calc(var(--spacing) * 9);
+    }
+    .tablet\:text-title {
+      font-size: var(--text-title);
+      line-height: var(--tw-leading, var(--text-title--line-height));
+      letter-spacing: var(--tw-tracking, var(--text-title--letter-spacing));
+    }
+  }
+  @media (width >= 64rem) {
+    .desktop\:mt-auto {
+      margin-top: auto;
+    }
+    .desktop\:mr-0 {
+      margin-right: 0px;
+    }
+    .desktop\:ml-0 {
+      margin-left: 0px;
+    }
+    .desktop\:flex {
+      display: flex;
+    }
+    .desktop\:min-h-12 {
+      min-height: calc(var(--spacing) * 12);
+    }
+    .desktop\:min-h-screen {
+      min-height: 100vh;
+    }
+    .desktop\:w-52 {
+      width: calc(var(--spacing) * 52);
+    }
+    .desktop\:shrink-0 {
+      flex-shrink: 0;
+    }
+    .desktop\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .desktop\:flex-col {
+      flex-direction: column;
+    }
+    .desktop\:items-stretch {
+      align-items: stretch;
+    }
+    .desktop\:gap-2 {
+      gap: calc(var(--spacing) * 2);
+    }
+    .desktop\:px-4 {
+      padding-inline: calc(var(--spacing) * 4);
+    }
+    .desktop\:px-5 {
+      padding-inline: calc(var(--spacing) * 5);
+    }
+    .desktop\:py-9 {
+      padding-block: calc(var(--spacing) * 9);
+    }
+    .desktop\:pt-9 {
+      padding-top: calc(var(--spacing) * 9);
+    }
+    .desktop\:pr-9 {
+      padding-right: calc(var(--spacing) * 9);
+    }
+    .desktop\:pb-5 {
+      padding-bottom: calc(var(--spacing) * 5);
+    }
+    .desktop\:pl-3 {
+      padding-left: calc(var(--spacing) * 3);
+    }
+  }
+}
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+  button:not(:disabled), select, summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ordinal {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-slashed-zero {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-numeric-figure {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-numeric-spacing {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-numeric-fraction {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-outline-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-border-style: solid;
+      --tw-font-weight: initial;
+      --tw-ordinal: initial;
+      --tw-slashed-zero: initial;
+      --tw-numeric-figure: initial;
+      --tw-numeric-spacing: initial;
+      --tw-numeric-fraction: initial;
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-color: initial;
+      --tw-shadow-alpha: 100%;
+      --tw-inset-shadow: 0 0 #0000;
+      --tw-inset-shadow-color: initial;
+      --tw-inset-shadow-alpha: 100%;
+      --tw-ring-color: initial;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-inset-ring-color: initial;
+      --tw-inset-ring-shadow: 0 0 #0000;
+      --tw-ring-inset: initial;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-outline-style: solid;
+    }
+  }
+}
+</style>
+</head>
+<!--
+  The component sheet. Every shared component, in every state it has.
+  Copy a component from between its "component:" and "end" comments. The list is in components.md.
+  After a change here, run polaris scripts/build-mockup.mjs to rebuild the CSS above.
+  The sheet itself stands in the page frame, so it also shows the menu at each screen size.
+-->
+<body>
+
+<!-- component: page-frame -->
+<div class="desktop:flex desktop:min-h-screen">
+
+  <!-- Menu on desktop (left side) and tablet (along the top) -->
+  <nav aria-label="Main" class="hidden tablet:flex items-center gap-1 px-7 pt-5 desktop:w-52 desktop:shrink-0 desktop:flex-col desktop:items-stretch desktop:gap-2 desktop:px-5 desktop:py-9">
+    <span class="text-heading font-bold mr-3 desktop:mr-0 desktop:px-4 desktop:pb-5">Crothos</span>
+    <a href="#" aria-current="page" class="flex items-center min-h-11 desktop:min-h-12 px-4 rounded-control bg-accent text-page font-semibold">Today</a>
+    <a href="#" class="flex items-center min-h-11 desktop:min-h-12 px-4 rounded-control hover:bg-panel">Reports</a>
+    <a href="#" class="flex items-center min-h-11 desktop:min-h-12 px-4 rounded-control hover:bg-panel">Watchlist</a>
+    <a href="#" class="flex items-center min-h-11 desktop:min-h-12 px-4 rounded-control hover:bg-panel">Jobs</a>
+    <a href="#" class="flex items-center min-h-11 desktop:min-h-12 px-4 rounded-control hover:bg-panel ml-auto desktop:ml-0 desktop:mt-auto">Account</a>
+  </nav>
+
+  <main class="min-w-0 flex-1 flex flex-col gap-5 px-4 pt-7 pb-28 tablet:px-7 tablet:pb-9 desktop:pl-3 desktop:pr-9 desktop:pt-9">
+    <header class="flex items-center justify-between gap-4 min-h-12">
+      <h1 class="text-title-phone tablet:text-title font-semibold">Components</h1>
+      <button type="button" class="min-h-12 px-5 rounded-control bg-accent text-page font-semibold whitespace-nowrap">Main button</button>
+    </header>
+
+    <!-- The page's panels go here -->
+    <div class="grid gap-5 desktop:grid-cols-2 items-start">
+
+      <!-- component: panel -->
+      <section class="rounded-panel bg-panel p-5 tablet:p-7 flex flex-col gap-4">
+        <h2 class="text-heading font-semibold">Panel</h2>
+        <div>
+          <p class="text-figure font-semibold tabular-nums">1,642.18</p>
+          <p>Bursa ▼ 0.37%</p>
+        </div>
+        <p class="text-small text-quiet">Updated at 7:00</p>
+      </section>
+      <!-- end panel -->
+
+      <!-- component: panel, accent. At most one on a page -->
+      <section class="rounded-panel bg-accent text-page p-5 tablet:p-7 flex flex-col gap-4">
+        <h2 class="text-heading font-semibold">Panel, accent</h2>
+        <div>
+          <p class="text-figure font-semibold">NVDA</p>
+          <p>▲ 2.31%, closed at 188.20</p>
+        </div>
+        <a href="#" class="inline-flex items-center self-start min-h-11 font-semibold underline underline-offset-4">See watchlist</a>
+      </section>
+      <!-- end panel -->
+
+      <section class="rounded-panel bg-panel p-5 tablet:p-7 flex flex-col gap-5">
+        <h2 class="text-heading font-semibold">Button and link</h2>
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- component: button, main -->
+          <button type="button" class="min-h-12 px-5 rounded-control bg-accent text-page font-semibold whitespace-nowrap">Save</button>
+          <!-- end button -->
+          <!-- component: button, second -->
+          <button type="button" class="min-h-12 px-5 rounded-control border border-edge font-semibold whitespace-nowrap hover:bg-soft">Cancel</button>
+          <!-- end button -->
+          <!-- component: button, small. For table rows -->
+          <button type="button" class="min-h-11 px-4 rounded-control border border-edge font-semibold whitespace-nowrap hover:bg-soft">Run now</button>
+          <!-- end button -->
+          <!-- component: button, busy or disabled -->
+          <button type="button" disabled class="min-h-12 px-5 rounded-control bg-soft text-quiet font-semibold whitespace-nowrap">Saving…</button>
+          <!-- end button -->
+        </div>
+        <div class="flex flex-wrap items-center gap-5">
+          <button type="button" class="min-h-12 px-5 rounded-control bg-accent text-page font-semibold whitespace-nowrap outline-3 outline-offset-3 outline-ink">Focused</button>
+          <!-- component: link -->
+          <a href="#" class="inline-flex items-center min-h-11 text-accent font-semibold hover:underline underline-offset-4">Read the brief</a>
+          <!-- end link -->
+        </div>
+      </section>
+
+      <section class="rounded-panel bg-panel p-5 tablet:p-7 flex flex-col gap-5">
+        <h2 class="text-heading font-semibold">Status tag</h2>
+        <div class="flex flex-wrap gap-3">
+          <!-- component: status-tag, good -->
+          <span class="inline-flex items-center min-h-7 px-3 rounded-full bg-soft text-small font-semibold whitespace-nowrap">✓ Passed</span>
+          <!-- end status-tag -->
+          <!-- component: status-tag, needs you -->
+          <span class="inline-flex items-center min-h-7 px-3 rounded-full bg-accent text-page text-small font-semibold whitespace-nowrap">! Failed</span>
+          <!-- end status-tag -->
+          <!-- component: status-tag, neutral -->
+          <span class="inline-flex items-center min-h-7 px-3 rounded-full border border-edge text-small font-semibold whitespace-nowrap">Not run</span>
+          <!-- end status-tag -->
+        </div>
+        <h2 class="text-heading font-semibold">Alert</h2>
+        <!-- component: alert, needs you -->
+        <div role="alert" class="flex items-center justify-between gap-4 rounded-control border border-accent px-4">
+          <p class="py-3">! The daily brief failed at 7:00</p>
+          <a href="#" class="inline-flex items-center min-h-11 text-accent font-semibold whitespace-nowrap hover:underline underline-offset-4">View run</a>
+        </div>
+        <!-- end alert -->
+        <!-- component: alert, good -->
+        <div role="status" class="flex items-center rounded-control bg-soft px-4">
+          <p class="py-3">✓ Watchlist saved</p>
+        </div>
+        <!-- end alert -->
+      </section>
+
+      <section class="rounded-panel bg-panel p-5 tablet:p-7 flex flex-col gap-5">
+        <h2 class="text-heading font-semibold">Input</h2>
+        <!-- component: input -->
+        <div class="flex flex-col gap-2">
+          <label for="ticker" class="font-semibold">Ticker</label>
+          <input id="ticker" type="text" value="1155" aria-describedby="ticker-help" class="w-full min-h-12 px-4 rounded-control border border-edge bg-page">
+          <p id="ticker-help" class="text-small text-quiet">Bursa code or US symbol</p>
+        </div>
+        <!-- end input -->
+        <!-- component: input, error -->
+        <div class="flex flex-col gap-2">
+          <label for="email" class="font-semibold">Email</label>
+          <input id="email" type="email" value="kim@" aria-invalid="true" aria-describedby="email-error" class="w-full min-h-12 px-4 rounded-control border-2 border-accent bg-page">
+          <p id="email-error" class="text-small text-accent font-semibold">! Enter a full email address, like name@example.com</p>
+        </div>
+        <!-- end input -->
+        <!-- component: input, disabled -->
+        <div class="flex flex-col gap-2">
+          <label for="username" class="font-semibold">Username</label>
+          <input id="username" type="text" value="demo" disabled class="w-full min-h-12 px-4 rounded-control border border-line bg-soft text-quiet">
+        </div>
+        <!-- end input -->
+      </section>
+
+      <section class="rounded-panel bg-panel p-5 tablet:p-7 flex flex-col gap-5">
+        <h2 class="text-heading font-semibold">Select</h2>
+        <!-- component: select -->
+        <div class="flex flex-col gap-2">
+          <label for="market" class="font-semibold">Market</label>
+          <select id="market" class="w-full min-h-12 px-3 rounded-control border border-edge bg-page">
+            <option>Bursa</option>
+            <option>New York</option>
+          </select>
+        </div>
+        <!-- end select -->
+        <h2 class="text-heading font-semibold">Checkbox</h2>
+        <div class="flex flex-col">
+          <!-- component: checkbox -->
+          <label class="flex items-center gap-3 min-h-12 cursor-pointer">
+            <input type="checkbox" checked class="tick size-6 shrink-0 rounded-tick border border-edge bg-page">
+            <span>Can read reports</span>
+          </label>
+          <!-- end checkbox -->
+          <label class="flex items-center gap-3 min-h-12 cursor-pointer">
+            <input type="checkbox" class="tick size-6 shrink-0 rounded-tick border border-edge bg-page">
+            <span>Can run jobs</span>
+          </label>
+        </div>
+        <h2 class="text-heading font-semibold">Tabs</h2>
+        <!-- component: tabs. On the page background the chosen tab is bg-panel; inside a panel it is bg-page -->
+        <div role="tablist" aria-label="Job details" class="flex gap-2 overflow-x-auto">
+          <button type="button" role="tab" aria-selected="true" class="min-h-11 px-4 rounded-control bg-page font-semibold whitespace-nowrap">Runs</button>
+          <button type="button" role="tab" aria-selected="false" class="min-h-11 px-4 rounded-control whitespace-nowrap hover:bg-soft">Schedule</button>
+          <button type="button" role="tab" aria-selected="false" class="min-h-11 px-4 rounded-control whitespace-nowrap hover:bg-soft">Settings</button>
+        </div>
+        <!-- end tabs -->
+      </section>
+
+      <section class="rounded-panel bg-panel p-5 tablet:p-7 flex flex-col gap-5">
+        <h2 class="text-heading font-semibold">Table</h2>
+        <!-- component: table -->
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-left">
+            <thead>
+              <tr class="text-small text-quiet">
+                <th scope="col" class="pb-3 pr-3 font-medium">Ticker</th>
+                <th scope="col" class="pb-3 pr-3 font-medium">Market</th>
+                <th scope="col" class="pb-3 pr-3 font-medium text-right">Close</th>
+                <th scope="col" class="pb-3 font-medium text-right">Change</th>
+              </tr>
+            </thead>
+            <tbody class="tabular-nums">
+              <tr class="border-t border-line">
+                <th scope="row" class="h-14 pr-3 font-semibold">1155</th>
+                <td class="pr-3">Bursa</td>
+                <td class="pr-3 text-right">10.42</td>
+                <td class="text-right whitespace-nowrap">▲ 0.58%</td>
+              </tr>
+              <tr class="border-t border-line">
+                <th scope="row" class="h-14 pr-3 font-semibold">NVDA</th>
+                <td class="pr-3">New York</td>
+                <td class="pr-3 text-right">188.20</td>
+                <td class="text-right whitespace-nowrap">▲ 2.31%</td>
+              </tr>
+              <tr class="border-t border-line">
+                <th scope="row" class="h-14 pr-3 font-semibold">AAPL</th>
+                <td class="pr-3">New York</td>
+                <td class="pr-3 text-right">241.75</td>
+                <td class="text-right whitespace-nowrap">▼ 0.44%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- end table -->
+      </section>
+
+      <section class="rounded-panel bg-panel p-5 tablet:p-7 flex flex-col gap-5">
+        <h2 class="text-heading font-semibold">Progress bar</h2>
+        <!-- component: progress-bar. Only the width goes in style -->
+        <div class="flex flex-col gap-2">
+          <div class="flex justify-between gap-3">
+            <span id="fetched" class="font-semibold">Articles fetched</span>
+            <span class="tabular-nums">62 of 90</span>
+          </div>
+          <div role="progressbar" aria-labelledby="fetched" aria-valuenow="62" aria-valuemin="0" aria-valuemax="90" class="h-3 rounded-full bg-page overflow-hidden">
+            <div class="h-full rounded-full bg-accent" style="width: 69%"></div>
+          </div>
+        </div>
+        <!-- end progress-bar -->
+        <h2 class="text-heading font-semibold">Ring</h2>
+        <!-- component: ring. The first number in stroke-dasharray is the percentage -->
+        <div class="flex items-center gap-5">
+          <svg viewBox="0 0 120 120" role="img" aria-label="38% done" class="size-28 shrink-0 -rotate-90">
+            <circle cx="60" cy="60" r="51" fill="none" stroke-width="14" class="stroke-page"></circle>
+            <circle cx="60" cy="60" r="51" fill="none" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="38 100" class="stroke-accent"></circle>
+          </svg>
+          <div>
+            <p class="text-figure font-semibold tabular-nums">15</p>
+            <p>tickers left</p>
+          </div>
+        </div>
+        <!-- end ring -->
+      </section>
+
+      <section class="rounded-panel bg-panel p-5 tablet:p-7 flex flex-col gap-5">
+        <h2 class="text-heading font-semibold">Dialog</h2>
+        <!-- component: dialog. Opens over the page; the page behind it is dimmed -->
+        <div role="dialog" aria-labelledby="dialog-title" class="rounded-panel border border-edge bg-page p-5 flex flex-col gap-4">
+          <div class="flex flex-col gap-2">
+            <h3 id="dialog-title" class="text-heading font-semibold">Remove NVDA from your watchlist?</h3>
+            <p>Its price history stays. You can add it again later.</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" class="min-h-12 px-5 rounded-control bg-accent text-page font-semibold whitespace-nowrap">Remove ticker</button>
+            <button type="button" class="min-h-12 px-5 rounded-control border border-edge font-semibold whitespace-nowrap hover:bg-soft">Keep it</button>
+          </div>
+        </div>
+        <!-- end dialog -->
+      </section>
+
+      <section class="rounded-panel bg-panel p-5 tablet:p-7 flex flex-col gap-5">
+        <h2 class="text-heading font-semibold">Empty page</h2>
+        <!-- component: empty-page -->
+        <div class="flex flex-col items-start gap-4">
+          <div class="flex flex-col gap-2">
+            <h3 class="text-heading font-semibold">No tickers yet</h3>
+            <p>Add one, and tomorrow’s brief will cover it.</p>
+          </div>
+          <button type="button" class="min-h-12 px-5 rounded-control bg-accent text-page font-semibold whitespace-nowrap">Add ticker</button>
+        </div>
+        <!-- end empty-page -->
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Menu on a phone: at most five items, the last is More -->
+  <nav aria-label="Main, phone" class="tablet:hidden fixed inset-x-0 bottom-0 flex border-t border-line bg-page">
+    <a href="#" aria-current="page" class="flex-1 flex items-center justify-center min-h-14 border-t-4 border-accent text-small font-semibold">Today</a>
+    <a href="#" class="flex-1 flex items-center justify-center min-h-14 border-t-4 border-page text-small text-quiet">Reports</a>
+    <a href="#" class="flex-1 flex items-center justify-center min-h-14 border-t-4 border-page text-small text-quiet">Watchlist</a>
+    <a href="#" class="flex-1 flex items-center justify-center min-h-14 border-t-4 border-page text-small text-quiet">Jobs</a>
+    <a href="#" class="flex-1 flex items-center justify-center min-h-14 border-t-4 border-page text-small text-quiet">More</a>
+  </nav>
+</div>
+<!-- end page-frame -->
+
+</body>
+</html>
