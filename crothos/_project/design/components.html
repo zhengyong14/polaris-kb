@@ -220,6 +220,15 @@
   .bottom-0 {
     bottom: 0px;
   }
+  .col-span-2 {
+    grid-column: span 2 / span 2;
+  }
+  .col-span-3 {
+    grid-column: span 3 / span 3;
+  }
+  .col-span-5 {
+    grid-column: span 5 / span 5;
+  }
   .mr-3 {
     margin-right: calc(var(--spacing) * 3);
   }
@@ -298,14 +307,23 @@
       border-color: var(--color-accent);
     }
   }
+  .grid-cols-12 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
   .flex-col {
     flex-direction: column;
   }
   .flex-wrap {
     flex-wrap: wrap;
   }
+  .items-baseline {
+    align-items: baseline;
+  }
   .items-center {
     align-items: center;
+  }
+  .items-end {
+    align-items: flex-end;
   }
   .items-start {
     align-items: flex-start;
@@ -330,6 +348,12 @@
   }
   .gap-5 {
     gap: calc(var(--spacing) * 5);
+  }
+  .gap-7 {
+    gap: calc(var(--spacing) * 7);
+  }
+  .gap-x-5 {
+    column-gap: calc(var(--spacing) * 5);
   }
   .self-start {
     align-self: flex-start;
@@ -410,6 +434,9 @@
   .stroke-page {
     stroke: var(--color-page);
   }
+  .p-4 {
+    padding: calc(var(--spacing) * 4);
+  }
   .p-5 {
     padding: calc(var(--spacing) * 5);
   }
@@ -449,6 +476,9 @@
   .text-right {
     text-align: right;
   }
+  .font-sans {
+    font-family: var(--font-sans);
+  }
   .text-figure {
     font-size: var(--text-figure);
     line-height: var(--tw-leading, var(--text-figure--line-height));
@@ -483,6 +513,9 @@
   .whitespace-nowrap {
     white-space: nowrap;
   }
+  .whitespace-pre-wrap {
+    white-space: pre-wrap;
+  }
   .text-accent {
     color: var(--color-accent);
   }
@@ -507,6 +540,9 @@
   }
   .underline-offset-4 {
     text-underline-offset: 4px;
+  }
+  .opacity-60 {
+    opacity: 60%;
   }
   .ring {
     --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
@@ -534,11 +570,35 @@
     }
   }
   @media (width >= 48rem) {
+    .tablet\:col-span-2 {
+      grid-column: span 2 / span 2;
+    }
+    .tablet\:col-span-3 {
+      grid-column: span 3 / span 3;
+    }
+    .tablet\:col-span-5 {
+      grid-column: span 5 / span 5;
+    }
     .tablet\:flex {
       display: flex;
     }
+    .tablet\:grid {
+      display: grid;
+    }
     .tablet\:hidden {
       display: none;
+    }
+    .tablet\:w-40 {
+      width: calc(var(--spacing) * 40);
+    }
+    .tablet\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .tablet\:grid-cols-12 {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .tablet\:gap-3 {
+      gap: calc(var(--spacing) * 3);
     }
     .tablet\:p-7 {
       padding: calc(var(--spacing) * 7);
@@ -579,9 +639,6 @@
     }
     .desktop\:shrink-0 {
       flex-shrink: 0;
-    }
-    .desktop\:grid-cols-2 {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .desktop\:flex-col {
       flex-direction: column;
@@ -796,142 +853,760 @@
       <button type="button" class="min-h-12 px-5 rounded-control bg-accent text-page font-semibold whitespace-nowrap">Main button</button>
     </header>
 
-    <!-- The page's panels go here -->
-    <div class="grid gap-5 desktop:grid-cols-2 items-start">
+    <nav aria-label="Components" class="flex flex-col gap-3">
+      <div class="flex flex-wrap items-center gap-x-5">
+        <span class="w-full tablet:w-40 text-small text-quiet">Page</span>
+        <a href="#page-frame" class="inline-flex items-center min-h-11 text-accent font-semibold whitespace-nowrap hover:underline underline-offset-4">Page frame</a>
+        <a href="#panel" class="inline-flex items-center min-h-11 text-accent font-semibold whitespace-nowrap hover:underline underline-offset-4">Panel</a>
+        <a href="#tabs" class="inline-flex items-center min-h-11 text-accent font-semibold whitespace-nowrap hover:underline underline-offset-4">Tabs</a>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-5">
+        <span class="w-full tablet:w-40 text-small text-quiet">Actions and forms</span>
+        <a href="#button" class="inline-flex items-center min-h-11 text-accent font-semibold whitespace-nowrap hover:underline underline-offset-4">Button</a>
+        <a href="#link" class="inline-flex items-center min-h-11 text-accent font-semibold whitespace-nowrap hover:underline underline-offset-4">Link</a>
+        <a href="#input" class="inline-flex items-center min-h-11 text-accent font-semibold whitespace-nowrap hover:underline underline-offset-4">Input</a>
+        <a href="#select" class="inline-flex items-center min-h-11 text-accent font-semibold whitespace-nowrap hover:underline underline-offset-4">Select</a>
+        <a href="#checkbox" class="inline-flex items-center min-h-11 text-accent font-semibold whitespace-nowrap hover:underline underline-offset-4">Checkbox</a>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-5">
+        <span class="w-full tablet:w-40 text-small text-quiet">Messages</span>
+        <a href="#alert" class="inline-flex items-center min-h-11 text-accent font-semibold whitespace-nowrap hover:underline underline-offset-4">Alert</a>
+        <a href="#dialog" class="inline-flex items-center min-h-11 text-accent font-semibold whitespace-nowrap hover:underline underline-offset-4">Dialog</a>
+        <a href="#empty-page" class="inline-flex items-center min-h-11 text-accent font-semibold whitespace-nowrap hover:underline underline-offset-4">Empty page</a>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-5">
+        <span class="w-full tablet:w-40 text-small text-quiet">Data</span>
+        <a href="#table" class="inline-flex items-center min-h-11 text-accent font-semibold whitespace-nowrap hover:underline underline-offset-4">Table</a>
+        <a href="#status-tag" class="inline-flex items-center min-h-11 text-accent font-semibold whitespace-nowrap hover:underline underline-offset-4">Status tag</a>
+        <a href="#progress-bar" class="inline-flex items-center min-h-11 text-accent font-semibold whitespace-nowrap hover:underline underline-offset-4">Progress bar</a>
+        <a href="#ring" class="inline-flex items-center min-h-11 text-accent font-semibold whitespace-nowrap hover:underline underline-offset-4">Ring</a>
+      </div>
+    </nav>
 
-      <!-- component: panel -->
-      <section class="rounded-panel bg-panel p-5 tablet:p-7 flex flex-col gap-4">
-        <h2 class="text-heading font-semibold">Panel</h2>
-        <div>
-          <p class="text-figure font-semibold tabular-nums">1,642.18</p>
-          <p>Bursa <span class="text-bad font-semibold whitespace-nowrap">▼ 0.37%</span></p>
+    <!-- group: Page -->
+    <h2 class="text-title-phone font-semibold pt-5">Page</h2>
+    <section id="page-frame" class="flex flex-col gap-4 border-t border-line pt-5">
+      <div class="flex flex-col gap-1">
+        <div class="flex flex-wrap items-baseline gap-3">
+          <h3 class="text-heading font-semibold">Page frame</h3>
+          <code class="font-sans text-small text-quiet font-semibold">ui-page-frame</code>
         </div>
-        <p class="text-small text-quiet">Updated at 7:00</p>
-      </section>
-      <!-- end panel -->
+        <p>Every page after login: the menu, the page title and one main button. This sheet is inside one.</p>
+      </div>
+      <p class="text-small text-quiet">The menu is down the left on desktop, along the top on a tablet, and at the bottom on a phone.</p>
+      <div>
+        <div aria-hidden="true" class="hidden tablet:grid grid-cols-12 gap-3 pb-3 text-small text-quiet font-medium">
+          <span class="col-span-2">Input</span><span class="col-span-3">Options</span><span class="col-span-2">Default</span><span class="col-span-5">What it changes</span>
+        </div>
+        <ul>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">title</code>
+            <span class="tablet:col-span-3">text</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span><span class="font-semibold">required</span></span>
+            <span class="tablet:col-span-5">The page title</span>
+          </li>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">menu</code>
+            <span class="tablet:col-span-3">list of { label, link }</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span><span class="font-semibold">required</span></span>
+            <span class="tablet:col-span-5">The menu. With more than five on a phone, the rest go under More. The current item follows the address</span>
+          </li>
+        </ul>
+        <p class="border-t border-line py-3"><span class="text-quiet">Goes inside:</span> the page, and one main button, marked main-button</p>
+      </div>
+      <pre class="font-sans text-small whitespace-pre-wrap rounded-control border border-line p-4"><code class="font-sans">&lt;ui-page-frame title="Watchlist" [menu]="menu"&gt;
+  &lt;ui-button main-button (click)="add()"&gt;Add ticker&lt;/ui-button&gt;
+  ...the page
+&lt;/ui-page-frame&gt;</code></pre>
+    </section>
 
-      <!-- component: panel, accent. At most one on a page -->
-      <section class="rounded-panel bg-accent text-page p-5 tablet:p-7 flex flex-col gap-4">
-        <h2 class="text-heading font-semibold">Panel, accent</h2>
-        <div>
-          <p class="text-figure font-semibold">NVDA</p>
-          <p>▲ 2.31%, closed at 188.20</p>
+    <section id="panel" class="flex flex-col gap-4 border-t border-line pt-5">
+      <div class="flex flex-col gap-1">
+        <div class="flex flex-wrap items-baseline gap-3">
+          <h3 class="text-heading font-semibold">Panel</h3>
+          <code class="font-sans text-small text-quiet font-semibold">ui-panel</code>
         </div>
-        <a href="#" class="inline-flex items-center self-start min-h-11 font-semibold underline underline-offset-4">See watchlist</a>
-      </section>
-      <!-- end panel -->
+        <p>Any group of content.</p>
+      </div>
+      <div class="grid gap-5 tablet:grid-cols-2 items-start">
+        <!-- component: panel -->
+        <section class="rounded-panel bg-panel p-5 tablet:p-7 flex flex-col gap-4">
+          <h2 class="text-heading font-semibold">Panel</h2>
+          <div>
+            <p class="text-figure font-semibold tabular-nums">1,642.18</p>
+            <p>Bursa <span class="text-bad font-semibold whitespace-nowrap">▼ 0.37%</span></p>
+          </div>
+          <p class="text-small text-quiet">Updated at 7:00</p>
+        </section>
+        <!-- end panel -->
+        <!-- component: panel, accent. At most one on a page -->
+        <section class="rounded-panel bg-accent text-page p-5 tablet:p-7 flex flex-col gap-4">
+          <h2 class="text-heading font-semibold">Panel, accent</h2>
+          <div>
+            <p class="text-figure font-semibold">NVDA</p>
+            <p>▲ 2.31%, closed at 188.20</p>
+          </div>
+          <a href="#" class="inline-flex items-center self-start min-h-11 font-semibold underline underline-offset-4">See watchlist</a>
+        </section>
+        <!-- end panel -->
+      </div>
+      <div>
+        <div aria-hidden="true" class="hidden tablet:grid grid-cols-12 gap-3 pb-3 text-small text-quiet font-medium">
+          <span class="col-span-2">Input</span><span class="col-span-3">Options</span><span class="col-span-2">Default</span><span class="col-span-5">What it changes</span>
+        </div>
+        <ul>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">heading</code>
+            <span class="tablet:col-span-3">text</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span>none</span>
+            <span class="tablet:col-span-5">The heading</span>
+          </li>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">accent</code>
+            <span class="tablet:col-span-3">true, false</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span>false</span>
+            <span class="tablet:col-span-5">Filled coral. At most one on a page</span>
+          </li>
+        </ul>
+        <p class="border-t border-line py-3"><span class="text-quiet">Goes inside:</span> anything except another panel</p>
+      </div>
+      <pre class="font-sans text-small whitespace-pre-wrap rounded-control border border-line p-4"><code class="font-sans">&lt;ui-panel heading="Bursa" [accent]="true"&gt;...&lt;/ui-panel&gt;</code></pre>
+    </section>
 
-      <section class="rounded-panel bg-panel p-5 tablet:p-7 flex flex-col gap-5">
-        <h2 class="text-heading font-semibold">Button and link</h2>
-        <div class="flex flex-wrap items-center gap-3">
-          <!-- component: button, main -->
-          <button type="button" class="min-h-12 px-5 rounded-control bg-accent text-page font-semibold whitespace-nowrap">Save</button>
-          <!-- end button -->
-          <!-- component: button, second -->
-          <button type="button" class="min-h-12 px-5 rounded-control border border-edge font-semibold whitespace-nowrap hover:bg-soft">Cancel</button>
-          <!-- end button -->
-          <!-- component: button, small. For table rows -->
-          <button type="button" class="min-h-11 px-4 rounded-control border border-edge font-semibold whitespace-nowrap hover:bg-soft">Run now</button>
-          <!-- end button -->
-          <!-- component: button, busy or disabled -->
-          <button type="button" disabled class="min-h-12 px-5 rounded-control bg-soft text-quiet font-semibold whitespace-nowrap">Saving…</button>
-          <!-- end button -->
+    <section id="tabs" class="flex flex-col gap-4 border-t border-line pt-5">
+      <div class="flex flex-col gap-1">
+        <div class="flex flex-wrap items-baseline gap-3">
+          <h3 class="text-heading font-semibold">Tabs</h3>
+          <code class="font-sans text-small text-quiet font-semibold">ui-tabs</code>
         </div>
-        <div class="flex flex-wrap items-center gap-5">
-          <button type="button" class="min-h-12 px-5 rounded-control bg-accent text-page font-semibold whitespace-nowrap outline-3 outline-offset-3 outline-ink">Focused</button>
-          <!-- component: link -->
-          <a href="#" class="inline-flex items-center min-h-11 text-accent font-semibold hover:underline underline-offset-4">Read the brief</a>
-          <!-- end link -->
+        <p>Switching views inside one page.</p>
+      </div>
+      <div class="rounded-panel bg-panel p-5 tablet:p-7 flex flex-col gap-7">
+        <div class="flex flex-col gap-2 w-full">
+          <p class="text-small text-quiet">on: panel</p>
+          <!-- component: tabs. On the page background the chosen tab is bg-panel; inside a panel it is bg-page -->
+          <div role="tablist" aria-label="Job details" class="flex gap-2 overflow-x-auto">
+            <button type="button" role="tab" aria-selected="true" class="min-h-11 px-4 rounded-control bg-page font-semibold whitespace-nowrap">Runs</button>
+            <button type="button" role="tab" aria-selected="false" class="min-h-11 px-4 rounded-control whitespace-nowrap hover:bg-soft">Schedule</button>
+            <button type="button" role="tab" aria-selected="false" class="min-h-11 px-4 rounded-control whitespace-nowrap hover:bg-soft">Settings</button>
+          </div>
+          <!-- end tabs -->
         </div>
-      </section>
-
-      <section class="rounded-panel bg-panel p-5 tablet:p-7 flex flex-col gap-5">
-        <h2 class="text-heading font-semibold">Status tag</h2>
-        <div class="flex flex-wrap gap-3">
-          <!-- component: status-tag, good -->
-          <span class="inline-flex items-center min-h-7 px-3 rounded-full bg-good text-page text-small font-semibold whitespace-nowrap">✓ Passed</span>
-          <!-- end status-tag -->
-          <!-- component: status-tag, bad -->
-          <span class="inline-flex items-center min-h-7 px-3 rounded-full bg-bad text-page text-small font-semibold whitespace-nowrap">! Failed</span>
-          <!-- end status-tag -->
-          <!-- component: status-tag, neutral -->
-          <span class="inline-flex items-center min-h-7 px-3 rounded-full border border-edge text-small font-semibold whitespace-nowrap">Not run</span>
-          <!-- end status-tag -->
-        </div>
-        <h2 class="text-heading font-semibold">Alert</h2>
-        <!-- component: alert, bad -->
-        <div role="alert" class="flex items-center justify-between gap-4 rounded-control border border-bad px-4">
-          <p class="py-3"><span class="text-bad font-semibold">!</span> The daily brief failed at 7:00</p>
-          <a href="#" class="inline-flex items-center min-h-11 text-accent font-semibold whitespace-nowrap hover:underline underline-offset-4">View run</a>
-        </div>
-        <!-- end alert -->
-        <!-- component: alert, good -->
-        <div role="status" class="flex items-center rounded-control border border-good px-4">
-          <p class="py-3"><span class="text-good font-semibold">✓</span> Watchlist saved</p>
-        </div>
-        <!-- end alert -->
-      </section>
-
-      <section class="rounded-panel bg-panel p-5 tablet:p-7 flex flex-col gap-5">
-        <h2 class="text-heading font-semibold">Input</h2>
-        <!-- component: input -->
-        <div class="flex flex-col gap-2">
-          <label for="ticker" class="font-semibold">Ticker</label>
-          <input id="ticker" type="text" value="1155" aria-describedby="ticker-help" class="w-full min-h-12 px-4 rounded-control border border-edge bg-page">
-          <p id="ticker-help" class="text-small text-quiet">Bursa code or US symbol</p>
-        </div>
-        <!-- end input -->
-        <!-- component: input, error -->
-        <div class="flex flex-col gap-2">
-          <label for="email" class="font-semibold">Email</label>
-          <input id="email" type="email" value="kim@" aria-invalid="true" aria-describedby="email-error" class="w-full min-h-12 px-4 rounded-control border-2 border-bad bg-page">
-          <p id="email-error" class="text-small text-bad font-semibold">! Enter a full email address, like name@example.com</p>
-        </div>
-        <!-- end input -->
-        <!-- component: input, disabled -->
-        <div class="flex flex-col gap-2">
-          <label for="username" class="font-semibold">Username</label>
-          <input id="username" type="text" value="demo" disabled class="w-full min-h-12 px-4 rounded-control border border-line bg-soft text-quiet">
-        </div>
-        <!-- end input -->
-      </section>
-
-      <section class="rounded-panel bg-panel p-5 tablet:p-7 flex flex-col gap-5">
-        <h2 class="text-heading font-semibold">Select</h2>
-        <!-- component: select -->
-        <div class="flex flex-col gap-2">
-          <label for="market" class="font-semibold">Market</label>
-          <select id="market" class="w-full min-h-12 px-3 rounded-control border border-edge bg-page">
-            <option>Bursa</option>
-            <option>New York</option>
-          </select>
-        </div>
-        <!-- end select -->
-        <h2 class="text-heading font-semibold">Checkbox</h2>
-        <div class="flex flex-col">
-          <!-- component: checkbox -->
-          <label class="flex items-center gap-3 min-h-12 cursor-pointer">
-            <input type="checkbox" checked class="tick size-6 shrink-0 rounded-tick border border-edge bg-page">
-            <span>Can read reports</span>
-          </label>
-          <!-- end checkbox -->
-          <label class="flex items-center gap-3 min-h-12 cursor-pointer">
-            <input type="checkbox" class="tick size-6 shrink-0 rounded-tick border border-edge bg-page">
-            <span>Can run jobs</span>
-          </label>
-        </div>
-        <h2 class="text-heading font-semibold">Tabs</h2>
-        <!-- component: tabs. On the page background the chosen tab is bg-panel; inside a panel it is bg-page -->
-        <div role="tablist" aria-label="Job details" class="flex gap-2 overflow-x-auto">
-          <button type="button" role="tab" aria-selected="true" class="min-h-11 px-4 rounded-control bg-page font-semibold whitespace-nowrap">Runs</button>
+      </div>
+      <div class="flex flex-col gap-2 w-full">
+        <p class="text-small text-quiet">on: page</p>
+        <!-- component: tabs, on the page -->
+        <div role="tablist" aria-label="Job details, on the page" class="flex gap-2 overflow-x-auto">
+          <button type="button" role="tab" aria-selected="true" class="min-h-11 px-4 rounded-control bg-panel font-semibold whitespace-nowrap">Runs</button>
           <button type="button" role="tab" aria-selected="false" class="min-h-11 px-4 rounded-control whitespace-nowrap hover:bg-soft">Schedule</button>
           <button type="button" role="tab" aria-selected="false" class="min-h-11 px-4 rounded-control whitespace-nowrap hover:bg-soft">Settings</button>
         </div>
         <!-- end tabs -->
-      </section>
+      </div>
+      <div>
+        <div aria-hidden="true" class="hidden tablet:grid grid-cols-12 gap-3 pb-3 text-small text-quiet font-medium">
+          <span class="col-span-2">Input</span><span class="col-span-3">Options</span><span class="col-span-2">Default</span><span class="col-span-5">What it changes</span>
+        </div>
+        <ul>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">tabs</code>
+            <span class="tablet:col-span-3">list of { key, label }</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span><span class="font-semibold">required</span></span>
+            <span class="tablet:col-span-5">The tabs</span>
+          </li>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">selected</code>
+            <span class="tablet:col-span-3">one of the keys</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span>the first</span>
+            <span class="tablet:col-span-5">Which one is chosen</span>
+          </li>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">label</code>
+            <span class="tablet:col-span-3">text</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span><span class="font-semibold">required</span></span>
+            <span class="tablet:col-span-5">What the tabs are for, read out by screen readers</span>
+          </li>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">on</code>
+            <span class="tablet:col-span-3">panel, page</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span>panel</span>
+            <span class="tablet:col-span-5">What they sit on, so the chosen tab stands out</span>
+          </li>
+        </ul>
+        <p class="border-t border-line py-3"><span class="text-quiet">Sends:</span> selectedChange</p>
+      </div>
+      <pre class="font-sans text-small whitespace-pre-wrap rounded-control border border-line p-4"><code class="font-sans">&lt;ui-tabs label="Job details" [tabs]="tabs" [(selected)]="view" /&gt;</code></pre>
+    </section>
 
-      <section class="rounded-panel bg-panel p-5 tablet:p-7 flex flex-col gap-5">
-        <h2 class="text-heading font-semibold">Table</h2>
+    <!-- group: Actions and forms -->
+    <h2 class="text-title-phone font-semibold pt-5">Actions and forms</h2>
+    <section id="button" class="flex flex-col gap-4 border-t border-line pt-5">
+      <div class="flex flex-col gap-1">
+        <div class="flex flex-wrap items-baseline gap-3">
+          <h3 class="text-heading font-semibold">Button</h3>
+          <code class="font-sans text-small text-quiet font-semibold">ui-button</code>
+        </div>
+        <p>Doing something. One main button in each area.</p>
+      </div>
+      <div class="rounded-panel bg-panel p-5 tablet:p-7 flex flex-col gap-7">
+        <div class="flex flex-wrap items-end gap-5">
+          <div class="flex flex-col gap-2 items-start">
+            <p class="text-small text-quiet">kind: main</p>
+            <!-- component: button, main -->
+            <button type="button" class="min-h-12 px-5 rounded-control bg-accent text-page font-semibold whitespace-nowrap">Save</button>
+            <!-- end button -->
+          </div>
+          <div class="flex flex-col gap-2 items-start">
+            <p class="text-small text-quiet">kind: second</p>
+            <!-- component: button, second -->
+            <button type="button" class="min-h-12 px-5 rounded-control border border-edge font-semibold whitespace-nowrap hover:bg-soft">Cancel</button>
+            <!-- end button -->
+          </div>
+          <div class="flex flex-col gap-2 items-start">
+            <p class="text-small text-quiet">size: small</p>
+            <!-- component: button, small. For table rows -->
+            <button type="button" class="min-h-11 px-4 rounded-control border border-edge font-semibold whitespace-nowrap hover:bg-soft">Run now</button>
+            <!-- end button -->
+          </div>
+          <div class="flex flex-col gap-2 items-start">
+            <p class="text-small text-quiet">busy or disabled</p>
+            <!-- component: button, busy or disabled -->
+            <button type="button" disabled class="min-h-12 px-5 rounded-control bg-soft text-quiet font-semibold whitespace-nowrap">Saving…</button>
+            <!-- end button -->
+          </div>
+          <div class="flex flex-col gap-2 items-start">
+            <p class="text-small text-quiet">reached with the keyboard</p>
+            <button type="button" class="min-h-12 px-5 rounded-control bg-accent text-page font-semibold whitespace-nowrap outline-3 outline-offset-3 outline-ink">Focused</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div aria-hidden="true" class="hidden tablet:grid grid-cols-12 gap-3 pb-3 text-small text-quiet font-medium">
+          <span class="col-span-2">Input</span><span class="col-span-3">Options</span><span class="col-span-2">Default</span><span class="col-span-5">What it changes</span>
+        </div>
+        <ul>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">kind</code>
+            <span class="tablet:col-span-3">main, second</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span>main</span>
+            <span class="tablet:col-span-5">Filled coral, or outlined</span>
+          </li>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">size</code>
+            <span class="tablet:col-span-3">normal, small</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span>normal</span>
+            <span class="tablet:col-span-5">Small is for table rows</span>
+          </li>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">busy</code>
+            <span class="tablet:col-span-3">true, false</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span>false</span>
+            <span class="tablet:col-span-5">Looks disabled and ignores clicks. The page changes the words, such as “Saving…”</span>
+          </li>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">disabled</code>
+            <span class="tablet:col-span-3">true, false</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span>false</span>
+            <span class="tablet:col-span-5">Can’t be clicked</span>
+          </li>
+        </ul>
+        <p class="border-t border-line py-3"><span class="text-quiet">Goes inside:</span> the words</p>
+        <p class="border-t border-line py-3"><span class="text-quiet">Sends:</span> click</p>
+      </div>
+      <pre class="font-sans text-small whitespace-pre-wrap rounded-control border border-line p-4"><code class="font-sans">&lt;ui-button kind="second" size="small" (click)="run()"&gt;Run now&lt;/ui-button&gt;</code></pre>
+    </section>
+
+    <section id="link" class="flex flex-col gap-4 border-t border-line pt-5">
+      <div class="flex flex-col gap-1">
+        <div class="flex flex-wrap items-baseline gap-3">
+          <h3 class="text-heading font-semibold">Link</h3>
+          <code class="font-sans text-small text-quiet font-semibold">ui-link</code>
+        </div>
+        <p>Going somewhere.</p>
+      </div>
+      <div class="rounded-panel bg-panel p-5 tablet:p-7 flex flex-col gap-7">
+        <!-- component: link -->
+        <a href="#" class="inline-flex items-center min-h-11 text-accent font-semibold hover:underline underline-offset-4">Read the brief</a>
+        <!-- end link -->
+      </div>
+      <div>
+        <div aria-hidden="true" class="hidden tablet:grid grid-cols-12 gap-3 pb-3 text-small text-quiet font-medium">
+          <span class="col-span-2">Input</span><span class="col-span-3">Options</span><span class="col-span-2">Default</span><span class="col-span-5">What it changes</span>
+        </div>
+        <ul>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">to</code>
+            <span class="tablet:col-span-3">address</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span><span class="font-semibold">required</span></span>
+            <span class="tablet:col-span-5">Where it goes</span>
+          </li>
+        </ul>
+        <p class="border-t border-line py-3"><span class="text-quiet">Goes inside:</span> the words</p>
+      </div>
+      <pre class="font-sans text-small whitespace-pre-wrap rounded-control border border-line p-4"><code class="font-sans">&lt;ui-link to="/reports/today"&gt;Read the brief&lt;/ui-link&gt;</code></pre>
+    </section>
+
+    <section id="input" class="flex flex-col gap-4 border-t border-line pt-5">
+      <div class="flex flex-col gap-1">
+        <div class="flex flex-wrap items-baseline gap-3">
+          <h3 class="text-heading font-semibold">Input</h3>
+          <code class="font-sans text-small text-quiet font-semibold">ui-input</code>
+        </div>
+        <p>One line of typed text, a number or a date.</p>
+      </div>
+      <div class="rounded-panel bg-panel p-5 tablet:p-7 flex flex-col gap-7">
+        <div class="grid gap-5 tablet:grid-cols-2 items-start">
+          <div class="flex flex-col gap-2 w-full">
+            <p class="text-small text-quiet">help</p>
+            <!-- component: input -->
+            <div class="flex flex-col gap-2">
+              <label for="ticker" class="font-semibold">Ticker</label>
+              <input id="ticker" type="text" value="1155" aria-describedby="ticker-help" class="w-full min-h-12 px-4 rounded-control border border-edge bg-page">
+              <p id="ticker-help" class="text-small text-quiet">Bursa code or US symbol</p>
+            </div>
+            <!-- end input -->
+          </div>
+          <div class="flex flex-col gap-2 w-full">
+            <p class="text-small text-quiet">error</p>
+            <!-- component: input, error -->
+            <div class="flex flex-col gap-2">
+              <label for="email" class="font-semibold">Email</label>
+              <input id="email" type="email" value="kim@" aria-invalid="true" aria-describedby="email-error" class="w-full min-h-12 px-4 rounded-control border-2 border-bad bg-page">
+              <p id="email-error" class="text-small text-bad font-semibold">! Enter a full email address, like name@example.com</p>
+            </div>
+            <!-- end input -->
+          </div>
+          <div class="flex flex-col gap-2 w-full">
+            <p class="text-small text-quiet">disabled</p>
+            <!-- component: input, disabled -->
+            <div class="flex flex-col gap-2">
+              <label for="username" class="font-semibold">Username</label>
+              <input id="username" type="text" value="demo" disabled class="w-full min-h-12 px-4 rounded-control border border-line bg-soft text-quiet">
+            </div>
+            <!-- end input -->
+          </div>
+        </div>
+      </div>
+      <div>
+        <div aria-hidden="true" class="hidden tablet:grid grid-cols-12 gap-3 pb-3 text-small text-quiet font-medium">
+          <span class="col-span-2">Input</span><span class="col-span-3">Options</span><span class="col-span-2">Default</span><span class="col-span-5">What it changes</span>
+        </div>
+        <ul>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">label</code>
+            <span class="tablet:col-span-3">text</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span><span class="font-semibold">required</span></span>
+            <span class="tablet:col-span-5">The label above</span>
+          </li>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">type</code>
+            <span class="tablet:col-span-3">text, email, password, number, date</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span>text</span>
+            <span class="tablet:col-span-5">What can be typed, and the keyboard on a phone</span>
+          </li>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">value</code>
+            <span class="tablet:col-span-3">text</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span>empty</span>
+            <span class="tablet:col-span-5">What’s in it</span>
+          </li>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">help</code>
+            <span class="tablet:col-span-3">text</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span>none</span>
+            <span class="tablet:col-span-5">Help below</span>
+          </li>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">error</code>
+            <span class="tablet:col-span-3">text</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span>none</span>
+            <span class="tablet:col-span-5">Rose border, and the message in place of the help</span>
+          </li>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">maxLength</code>
+            <span class="tablet:col-span-3">number</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span>none</span>
+            <span class="tablet:col-span-5">The most characters</span>
+          </li>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">disabled</code>
+            <span class="tablet:col-span-3">true, false</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span>false</span>
+            <span class="tablet:col-span-5">Can’t be changed</span>
+          </li>
+        </ul>
+        <p class="border-t border-line py-3"><span class="text-quiet">Sends:</span> valueChange</p>
+      </div>
+      <pre class="font-sans text-small whitespace-pre-wrap rounded-control border border-line p-4"><code class="font-sans">&lt;ui-input label="Ticker" help="Bursa code or US symbol" [maxLength]="16" [error]="error" [(value)]="ticker" /&gt;</code></pre>
+    </section>
+
+    <section id="select" class="flex flex-col gap-4 border-t border-line pt-5">
+      <div class="flex flex-col gap-1">
+        <div class="flex flex-wrap items-baseline gap-3">
+          <h3 class="text-heading font-semibold">Select</h3>
+          <code class="font-sans text-small text-quiet font-semibold">ui-select</code>
+        </div>
+        <p>One choice out of a short list.</p>
+      </div>
+      <div class="rounded-panel bg-panel p-5 tablet:p-7 flex flex-col gap-7">
+        <div class="grid gap-5 tablet:grid-cols-2 items-start">
+          <div class="flex flex-col gap-2 w-full">
+            <p class="text-small text-quiet">help</p>
+            <!-- component: select -->
+            <div class="flex flex-col gap-2">
+              <label for="market" class="font-semibold">Market</label>
+              <select id="market" aria-describedby="market-help" class="w-full min-h-12 px-3 rounded-control border border-edge bg-page">
+                <option>Bursa</option>
+                <option>New York</option>
+              </select>
+              <p id="market-help" class="text-small text-quiet">Where the ticker is listed</p>
+            </div>
+            <!-- end select -->
+          </div>
+          <div class="flex flex-col gap-2 w-full">
+            <p class="text-small text-quiet">error</p>
+            <!-- component: select, error -->
+            <div class="flex flex-col gap-2">
+              <label for="role" class="font-semibold">Role</label>
+              <select id="role" aria-invalid="true" aria-describedby="role-error" class="w-full min-h-12 px-3 rounded-control border-2 border-bad bg-page">
+                <option>Choose one</option>
+                <option>Admin</option>
+                <option>Reader</option>
+              </select>
+              <p id="role-error" class="text-small text-bad font-semibold">! Choose a role</p>
+            </div>
+            <!-- end select -->
+          </div>
+          <div class="flex flex-col gap-2 w-full">
+            <p class="text-small text-quiet">disabled</p>
+            <!-- component: select, disabled -->
+            <div class="flex flex-col gap-2">
+              <label for="zone" class="font-semibold">Time zone</label>
+              <select id="zone" disabled class="w-full min-h-12 px-3 rounded-control border border-line bg-soft text-quiet">
+                <option>Kuala Lumpur</option>
+              </select>
+            </div>
+            <!-- end select -->
+          </div>
+        </div>
+      </div>
+      <div>
+        <div aria-hidden="true" class="hidden tablet:grid grid-cols-12 gap-3 pb-3 text-small text-quiet font-medium">
+          <span class="col-span-2">Input</span><span class="col-span-3">Options</span><span class="col-span-2">Default</span><span class="col-span-5">What it changes</span>
+        </div>
+        <ul>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">label</code>
+            <span class="tablet:col-span-3">text</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span><span class="font-semibold">required</span></span>
+            <span class="tablet:col-span-5">The label above</span>
+          </li>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">options</code>
+            <span class="tablet:col-span-3">list of { value, label }</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span><span class="font-semibold">required</span></span>
+            <span class="tablet:col-span-5">The choices</span>
+          </li>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">value</code>
+            <span class="tablet:col-span-3">one of the values</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span>the first</span>
+            <span class="tablet:col-span-5">Which one is chosen</span>
+          </li>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">help</code>
+            <span class="tablet:col-span-3">text</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span>none</span>
+            <span class="tablet:col-span-5">Help below</span>
+          </li>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">error</code>
+            <span class="tablet:col-span-3">text</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span>none</span>
+            <span class="tablet:col-span-5">Rose border, and the message in place of the help</span>
+          </li>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">disabled</code>
+            <span class="tablet:col-span-3">true, false</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span>false</span>
+            <span class="tablet:col-span-5">Can’t be changed</span>
+          </li>
+        </ul>
+        <p class="border-t border-line py-3"><span class="text-quiet">Sends:</span> valueChange</p>
+      </div>
+      <pre class="font-sans text-small whitespace-pre-wrap rounded-control border border-line p-4"><code class="font-sans">&lt;ui-select label="Market" [options]="markets" [(value)]="market" /&gt;</code></pre>
+    </section>
+
+    <section id="checkbox" class="flex flex-col gap-4 border-t border-line pt-5">
+      <div class="flex flex-col gap-1">
+        <div class="flex flex-wrap items-baseline gap-3">
+          <h3 class="text-heading font-semibold">Checkbox</h3>
+          <code class="font-sans text-small text-quiet font-semibold">ui-checkbox</code>
+        </div>
+        <p>Yes or no, or several choices.</p>
+      </div>
+      <div class="rounded-panel bg-panel p-5 tablet:p-7 flex flex-col gap-7">
+        <div class="flex flex-wrap items-end gap-5">
+          <div class="flex flex-col gap-2 items-start">
+            <p class="text-small text-quiet">checked: true</p>
+            <!-- component: checkbox -->
+            <label class="flex items-center gap-3 min-h-12 cursor-pointer">
+              <input type="checkbox" checked class="tick size-6 shrink-0 rounded-tick border border-edge bg-page">
+              <span>Can read reports</span>
+            </label>
+            <!-- end checkbox -->
+          </div>
+          <div class="flex flex-col gap-2 items-start">
+            <p class="text-small text-quiet">checked: false</p>
+            <!-- component: checkbox, unticked -->
+            <label class="flex items-center gap-3 min-h-12 cursor-pointer">
+              <input type="checkbox" class="tick size-6 shrink-0 rounded-tick border border-edge bg-page">
+              <span>Can run jobs</span>
+            </label>
+            <!-- end checkbox -->
+          </div>
+          <div class="flex flex-col gap-2 items-start">
+            <p class="text-small text-quiet">disabled</p>
+            <!-- component: checkbox, disabled -->
+            <label class="flex items-center gap-3 min-h-12 text-quiet">
+              <input type="checkbox" checked disabled class="tick size-6 shrink-0 rounded-tick border border-edge bg-page opacity-60">
+              <span>Can sign in</span>
+            </label>
+            <!-- end checkbox -->
+            <!-- component: checkbox, disabled and unticked -->
+            <label class="flex items-center gap-3 min-h-12 text-quiet">
+              <input type="checkbox" disabled class="tick size-6 shrink-0 rounded-tick border border-line bg-soft">
+              <span>Can manage users</span>
+            </label>
+            <!-- end checkbox -->
+          </div>
+        </div>
+      </div>
+      <div>
+        <div aria-hidden="true" class="hidden tablet:grid grid-cols-12 gap-3 pb-3 text-small text-quiet font-medium">
+          <span class="col-span-2">Input</span><span class="col-span-3">Options</span><span class="col-span-2">Default</span><span class="col-span-5">What it changes</span>
+        </div>
+        <ul>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">label</code>
+            <span class="tablet:col-span-3">text</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span><span class="font-semibold">required</span></span>
+            <span class="tablet:col-span-5">The words beside it</span>
+          </li>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">checked</code>
+            <span class="tablet:col-span-3">true, false</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span>false</span>
+            <span class="tablet:col-span-5">Ticked or not</span>
+          </li>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">disabled</code>
+            <span class="tablet:col-span-3">true, false</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span>false</span>
+            <span class="tablet:col-span-5">Can’t be changed</span>
+          </li>
+        </ul>
+        <p class="border-t border-line py-3"><span class="text-quiet">Sends:</span> checkedChange</p>
+      </div>
+      <pre class="font-sans text-small whitespace-pre-wrap rounded-control border border-line p-4"><code class="font-sans">&lt;ui-checkbox label="Can run jobs" [(checked)]="canRun" /&gt;</code></pre>
+    </section>
+
+    <!-- group: Messages -->
+    <h2 class="text-title-phone font-semibold pt-5">Messages</h2>
+    <section id="alert" class="flex flex-col gap-4 border-t border-line pt-5">
+      <div class="flex flex-col gap-1">
+        <div class="flex flex-wrap items-baseline gap-3">
+          <h3 class="text-heading font-semibold">Alert</h3>
+          <code class="font-sans text-small text-quiet font-semibold">ui-alert</code>
+        </div>
+        <p>A message about the page, or about something just done.</p>
+      </div>
+      <div class="rounded-panel bg-panel p-5 tablet:p-7 flex flex-col gap-7">
+        <div class="flex flex-col gap-2 w-full">
+          <p class="text-small text-quiet">kind: bad, with actionText</p>
+          <!-- component: alert, bad -->
+          <div role="alert" class="flex items-center justify-between gap-4 rounded-control border border-bad px-4">
+            <p class="py-3"><span class="text-bad font-semibold">!</span> The daily brief failed at 7:00</p>
+            <button type="button" class="inline-flex items-center min-h-11 text-accent font-semibold whitespace-nowrap hover:underline underline-offset-4">View run</button>
+          </div>
+          <!-- end alert -->
+        </div>
+        <div class="flex flex-col gap-2 w-full">
+          <p class="text-small text-quiet">kind: good</p>
+          <!-- component: alert, good -->
+          <div role="status" class="flex items-center rounded-control border border-good px-4">
+            <p class="py-3"><span class="text-good font-semibold">✓</span> Watchlist saved</p>
+          </div>
+          <!-- end alert -->
+        </div>
+      </div>
+      <div>
+        <div aria-hidden="true" class="hidden tablet:grid grid-cols-12 gap-3 pb-3 text-small text-quiet font-medium">
+          <span class="col-span-2">Input</span><span class="col-span-3">Options</span><span class="col-span-2">Default</span><span class="col-span-5">What it changes</span>
+        </div>
+        <ul>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">kind</code>
+            <span class="tablet:col-span-3">good, bad</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span><span class="font-semibold">required</span></span>
+            <span class="tablet:col-span-5">Mint with ✓, or rose with !</span>
+          </li>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">actionText</code>
+            <span class="tablet:col-span-3">text</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span>none</span>
+            <span class="tablet:col-span-5">A link at the end, such as “Try again”</span>
+          </li>
+        </ul>
+        <p class="border-t border-line py-3"><span class="text-quiet">Goes inside:</span> the message</p>
+        <p class="border-t border-line py-3"><span class="text-quiet">Sends:</span> action, when the link is pressed</p>
+      </div>
+      <pre class="font-sans text-small whitespace-pre-wrap rounded-control border border-line p-4"><code class="font-sans">&lt;ui-alert kind="bad" actionText="View run" (action)="openRun()"&gt;The daily brief failed at 7:00&lt;/ui-alert&gt;</code></pre>
+    </section>
+
+    <section id="dialog" class="flex flex-col gap-4 border-t border-line pt-5">
+      <div class="flex flex-col gap-1">
+        <div class="flex flex-wrap items-baseline gap-3">
+          <h3 class="text-heading font-semibold">Dialog</h3>
+          <code class="font-sans text-small text-quiet font-semibold">ui-dialog</code>
+        </div>
+        <p>Confirming something before it happens. Opens over the page, which is dimmed behind it.</p>
+      </div>
+      <div class="rounded-panel bg-panel p-5 tablet:p-7 flex flex-col gap-7">
+        <div class="grid gap-5 tablet:grid-cols-2 items-start">
+          <div class="flex flex-col gap-2 w-full">
+            <p class="text-small text-quiet">open</p>
+            <!-- component: dialog. Opens over the page; the page behind it is dimmed -->
+            <div role="dialog" aria-labelledby="dialog-title" class="rounded-panel border border-edge bg-page p-5 flex flex-col gap-4">
+              <div class="flex flex-col gap-2">
+                <h4 id="dialog-title" class="text-heading font-semibold">Remove NVDA from your watchlist?</h4>
+                <p>Its price history stays. You can add it again later.</p>
+              </div>
+              <div class="flex flex-wrap gap-3">
+                <button type="button" class="min-h-12 px-5 rounded-control bg-accent text-page font-semibold whitespace-nowrap">Remove ticker</button>
+                <button type="button" class="min-h-12 px-5 rounded-control border border-edge font-semibold whitespace-nowrap hover:bg-soft">Keep it</button>
+              </div>
+            </div>
+            <!-- end dialog -->
+          </div>
+          <div class="flex flex-col gap-2 w-full">
+            <p class="text-small text-quiet">busy</p>
+            <!-- component: dialog, busy -->
+            <div role="dialog" aria-labelledby="dialog-busy" class="rounded-panel border border-edge bg-page p-5 flex flex-col gap-4">
+              <div class="flex flex-col gap-2">
+                <h4 id="dialog-busy" class="text-heading font-semibold">Remove NVDA from your watchlist?</h4>
+                <p>Its price history stays. You can add it again later.</p>
+              </div>
+              <div class="flex flex-wrap gap-3">
+                <button type="button" disabled class="min-h-12 px-5 rounded-control bg-soft text-quiet font-semibold whitespace-nowrap">Removing…</button>
+                <button type="button" disabled class="min-h-12 px-5 rounded-control bg-soft text-quiet font-semibold whitespace-nowrap">Keep it</button>
+              </div>
+            </div>
+            <!-- end dialog -->
+          </div>
+        </div>
+      </div>
+      <div>
+        <div aria-hidden="true" class="hidden tablet:grid grid-cols-12 gap-3 pb-3 text-small text-quiet font-medium">
+          <span class="col-span-2">Input</span><span class="col-span-3">Options</span><span class="col-span-2">Default</span><span class="col-span-5">What it changes</span>
+        </div>
+        <ul>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">open</code>
+            <span class="tablet:col-span-3">true, false</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span>false</span>
+            <span class="tablet:col-span-5">Shown or not</span>
+          </li>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">heading</code>
+            <span class="tablet:col-span-3">text</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span><span class="font-semibold">required</span></span>
+            <span class="tablet:col-span-5">The question</span>
+          </li>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">confirmText</code>
+            <span class="tablet:col-span-3">text</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span><span class="font-semibold">required</span></span>
+            <span class="tablet:col-span-5">The main button</span>
+          </li>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">cancelText</code>
+            <span class="tablet:col-span-3">text</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span>Cancel</span>
+            <span class="tablet:col-span-5">The other button</span>
+          </li>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">busy</code>
+            <span class="tablet:col-span-3">true, false</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span>false</span>
+            <span class="tablet:col-span-5">While the answer is being saved. Neither button can be pressed</span>
+          </li>
+        </ul>
+        <p class="border-t border-line py-3"><span class="text-quiet">Goes inside:</span> a sentence or two</p>
+        <p class="border-t border-line py-3"><span class="text-quiet">Sends:</span> confirmed, cancelled. Esc also cancels</p>
+      </div>
+      <pre class="font-sans text-small whitespace-pre-wrap rounded-control border border-line p-4"><code class="font-sans">&lt;ui-dialog heading="Remove NVDA from your watchlist?" confirmText="Remove ticker" cancelText="Keep it"
+  [open]="asking" [busy]="saving" (confirmed)="remove()" (cancelled)="asking = false"&gt;
+  Its price history stays. You can add it again later.
+&lt;/ui-dialog&gt;</code></pre>
+    </section>
+
+    <section id="empty-page" class="flex flex-col gap-4 border-t border-line pt-5">
+      <div class="flex flex-col gap-1">
+        <div class="flex flex-wrap items-baseline gap-3">
+          <h3 class="text-heading font-semibold">Empty page</h3>
+          <code class="font-sans text-small text-quiet font-semibold">ui-empty-page</code>
+        </div>
+        <p>A page or panel with nothing in it yet.</p>
+      </div>
+      <div class="rounded-panel bg-panel p-5 tablet:p-7 flex flex-col gap-7">
+        <!-- component: empty-page -->
+        <div class="flex flex-col items-start gap-4">
+          <div class="flex flex-col gap-2">
+            <h4 class="text-heading font-semibold">No tickers yet</h4>
+            <p>Add one, and tomorrow’s brief will cover it.</p>
+          </div>
+          <button type="button" class="min-h-12 px-5 rounded-control bg-accent text-page font-semibold whitespace-nowrap">Add ticker</button>
+        </div>
+        <!-- end empty-page -->
+      </div>
+      <div>
+        <div aria-hidden="true" class="hidden tablet:grid grid-cols-12 gap-3 pb-3 text-small text-quiet font-medium">
+          <span class="col-span-2">Input</span><span class="col-span-3">Options</span><span class="col-span-2">Default</span><span class="col-span-5">What it changes</span>
+        </div>
+        <ul>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">heading</code>
+            <span class="tablet:col-span-3">text</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span><span class="font-semibold">required</span></span>
+            <span class="tablet:col-span-5">What’s missing</span>
+          </li>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">actionText</code>
+            <span class="tablet:col-span-3">text</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span>none</span>
+            <span class="tablet:col-span-5">The button that fixes it</span>
+          </li>
+        </ul>
+        <p class="border-t border-line py-3"><span class="text-quiet">Goes inside:</span> a sentence</p>
+        <p class="border-t border-line py-3"><span class="text-quiet">Sends:</span> action, when the button is pressed</p>
+      </div>
+      <pre class="font-sans text-small whitespace-pre-wrap rounded-control border border-line p-4"><code class="font-sans">&lt;ui-empty-page heading="No tickers yet" actionText="Add ticker" (action)="add()"&gt;
+  Add one, and tomorrow’s brief will cover it.
+&lt;/ui-empty-page&gt;</code></pre>
+    </section>
+
+    <!-- group: Data -->
+    <h2 class="text-title-phone font-semibold pt-5">Data</h2>
+    <section id="table" class="flex flex-col gap-4 border-t border-line pt-5">
+      <div class="flex flex-col gap-1">
+        <div class="flex flex-wrap items-baseline gap-3">
+          <h3 class="text-heading font-semibold">Table</h3>
+          <code class="font-sans text-small text-quiet font-semibold">ui-table</code>
+        </div>
+        <p>Rows to compare. Scrolls sideways when it’s too narrow.</p>
+      </div>
+      <div class="rounded-panel bg-panel p-5 tablet:p-7 flex flex-col gap-7">
         <!-- component: table -->
         <div class="overflow-x-auto">
           <table class="w-full border-collapse text-left">
@@ -966,10 +1641,90 @@
           </table>
         </div>
         <!-- end table -->
-      </section>
+      </div>
+      <div>
+        <div aria-hidden="true" class="hidden tablet:grid grid-cols-12 gap-3 pb-3 text-small text-quiet font-medium">
+          <span class="col-span-2">Input</span><span class="col-span-3">Options</span><span class="col-span-2">Default</span><span class="col-span-5">What it changes</span>
+        </div>
+        <ul>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">columns</code>
+            <span class="tablet:col-span-3">list of { key, label, kind }</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span><span class="font-semibold">required</span></span>
+            <span class="tablet:col-span-5">The columns. Kind is text, number (on the right) or change (▲ ▼ with its colour). Left out, it’s text</span>
+          </li>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">rows</code>
+            <span class="tablet:col-span-3">list</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span><span class="font-semibold">required</span></span>
+            <span class="tablet:col-span-5">The rows</span>
+          </li>
+        </ul>
+        <p class="border-t border-line py-3"><span class="text-quiet">Goes inside:</span> a template for a cell that holds a tag or a small button</p>
+      </div>
+      <pre class="font-sans text-small whitespace-pre-wrap rounded-control border border-line p-4"><code class="font-sans">&lt;ui-table [rows]="tickers" [columns]="[
+  { key: 'ticker', label: 'Ticker' },
+  { key: 'close', label: 'Close', kind: 'number' },
+  { key: 'change', label: 'Change', kind: 'change' }
+]" /&gt;</code></pre>
+    </section>
 
-      <section class="rounded-panel bg-panel p-5 tablet:p-7 flex flex-col gap-5">
-        <h2 class="text-heading font-semibold">Progress bar</h2>
+    <section id="status-tag" class="flex flex-col gap-4 border-t border-line pt-5">
+      <div class="flex flex-col gap-1">
+        <div class="flex flex-wrap items-baseline gap-3">
+          <h3 class="text-heading font-semibold">Status tag</h3>
+          <code class="font-sans text-small text-quiet font-semibold">ui-status-tag</code>
+        </div>
+        <p>The state of one thing, in a word or two.</p>
+      </div>
+      <div class="rounded-panel bg-panel p-5 tablet:p-7 flex flex-col gap-7">
+        <div class="flex flex-wrap items-end gap-5">
+          <div class="flex flex-col gap-2 items-start">
+            <p class="text-small text-quiet">kind: good</p>
+            <!-- component: status-tag, good -->
+            <span class="inline-flex items-center min-h-7 px-3 rounded-full bg-good text-page text-small font-semibold whitespace-nowrap">✓ Passed</span>
+            <!-- end status-tag -->
+          </div>
+          <div class="flex flex-col gap-2 items-start">
+            <p class="text-small text-quiet">kind: bad</p>
+            <!-- component: status-tag, bad -->
+            <span class="inline-flex items-center min-h-7 px-3 rounded-full bg-bad text-page text-small font-semibold whitespace-nowrap">! Failed</span>
+            <!-- end status-tag -->
+          </div>
+          <div class="flex flex-col gap-2 items-start">
+            <p class="text-small text-quiet">kind: neutral</p>
+            <!-- component: status-tag, neutral -->
+            <span class="inline-flex items-center min-h-7 px-3 rounded-full border border-edge text-small font-semibold whitespace-nowrap">Not run</span>
+            <!-- end status-tag -->
+          </div>
+        </div>
+      </div>
+      <div>
+        <div aria-hidden="true" class="hidden tablet:grid grid-cols-12 gap-3 pb-3 text-small text-quiet font-medium">
+          <span class="col-span-2">Input</span><span class="col-span-3">Options</span><span class="col-span-2">Default</span><span class="col-span-5">What it changes</span>
+        </div>
+        <ul>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">kind</code>
+            <span class="tablet:col-span-3">good, bad, neutral</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span>neutral</span>
+            <span class="tablet:col-span-5">Mint with ✓, rose with !, or outlined</span>
+          </li>
+        </ul>
+        <p class="border-t border-line py-3"><span class="text-quiet">Goes inside:</span> a word or two</p>
+      </div>
+      <pre class="font-sans text-small whitespace-pre-wrap rounded-control border border-line p-4"><code class="font-sans">&lt;ui-status-tag kind="good"&gt;Passed&lt;/ui-status-tag&gt;</code></pre>
+    </section>
+
+    <section id="progress-bar" class="flex flex-col gap-4 border-t border-line pt-5">
+      <div class="flex flex-col gap-1">
+        <div class="flex flex-wrap items-baseline gap-3">
+          <h3 class="text-heading font-semibold">Progress bar</h3>
+          <code class="font-sans text-small text-quiet font-semibold">ui-progress-bar</code>
+        </div>
+        <p>How far along, with the numbers beside it.</p>
+      </div>
+      <div class="rounded-panel bg-panel p-5 tablet:p-7 flex flex-col gap-7">
         <!-- component: progress-bar. Only the width goes in style -->
         <div class="flex flex-col gap-2">
           <div class="flex justify-between gap-3">
@@ -981,7 +1736,44 @@
           </div>
         </div>
         <!-- end progress-bar -->
-        <h2 class="text-heading font-semibold">Ring</h2>
+      </div>
+      <div>
+        <div aria-hidden="true" class="hidden tablet:grid grid-cols-12 gap-3 pb-3 text-small text-quiet font-medium">
+          <span class="col-span-2">Input</span><span class="col-span-3">Options</span><span class="col-span-2">Default</span><span class="col-span-5">What it changes</span>
+        </div>
+        <ul>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">label</code>
+            <span class="tablet:col-span-3">text</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span><span class="font-semibold">required</span></span>
+            <span class="tablet:col-span-5">The words above it</span>
+          </li>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">value</code>
+            <span class="tablet:col-span-3">number</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span><span class="font-semibold">required</span></span>
+            <span class="tablet:col-span-5">How far</span>
+          </li>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">max</code>
+            <span class="tablet:col-span-3">number</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span>100</span>
+            <span class="tablet:col-span-5">Out of how many</span>
+          </li>
+        </ul>
+      </div>
+      <pre class="font-sans text-small whitespace-pre-wrap rounded-control border border-line p-4"><code class="font-sans">&lt;ui-progress-bar label="Articles fetched" [value]="62" [max]="90" /&gt;</code></pre>
+    </section>
+
+    <section id="ring" class="flex flex-col gap-4 border-t border-line pt-5">
+      <div class="flex flex-col gap-1">
+        <div class="flex flex-wrap items-baseline gap-3">
+          <h3 class="text-heading font-semibold">Ring</h3>
+          <code class="font-sans text-small text-quiet font-semibold">ui-ring</code>
+        </div>
+        <p>The one share of a whole that matters most on the page.</p>
+      </div>
+      <div class="rounded-panel bg-panel p-5 tablet:p-7 flex flex-col gap-7">
         <!-- component: ring. The first number in stroke-dasharray is the percentage -->
         <div class="flex items-center gap-5">
           <svg viewBox="0 0 120 120" role="img" aria-label="38% done" class="size-28 shrink-0 -rotate-90">
@@ -994,38 +1786,34 @@
           </div>
         </div>
         <!-- end ring -->
-      </section>
-
-      <section class="rounded-panel bg-panel p-5 tablet:p-7 flex flex-col gap-5">
-        <h2 class="text-heading font-semibold">Dialog</h2>
-        <!-- component: dialog. Opens over the page; the page behind it is dimmed -->
-        <div role="dialog" aria-labelledby="dialog-title" class="rounded-panel border border-edge bg-page p-5 flex flex-col gap-4">
-          <div class="flex flex-col gap-2">
-            <h3 id="dialog-title" class="text-heading font-semibold">Remove NVDA from your watchlist?</h3>
-            <p>Its price history stays. You can add it again later.</p>
-          </div>
-          <div class="flex flex-wrap gap-3">
-            <button type="button" class="min-h-12 px-5 rounded-control bg-accent text-page font-semibold whitespace-nowrap">Remove ticker</button>
-            <button type="button" class="min-h-12 px-5 rounded-control border border-edge font-semibold whitespace-nowrap hover:bg-soft">Keep it</button>
-          </div>
+      </div>
+      <div>
+        <div aria-hidden="true" class="hidden tablet:grid grid-cols-12 gap-3 pb-3 text-small text-quiet font-medium">
+          <span class="col-span-2">Input</span><span class="col-span-3">Options</span><span class="col-span-2">Default</span><span class="col-span-5">What it changes</span>
         </div>
-        <!-- end dialog -->
-      </section>
-
-      <section class="rounded-panel bg-panel p-5 tablet:p-7 flex flex-col gap-5">
-        <h2 class="text-heading font-semibold">Empty page</h2>
-        <!-- component: empty-page -->
-        <div class="flex flex-col items-start gap-4">
-          <div class="flex flex-col gap-2">
-            <h3 class="text-heading font-semibold">No tickers yet</h3>
-            <p>Add one, and tomorrow’s brief will cover it.</p>
-          </div>
-          <button type="button" class="min-h-12 px-5 rounded-control bg-accent text-page font-semibold whitespace-nowrap">Add ticker</button>
-        </div>
-        <!-- end empty-page -->
-      </section>
-
-    </div>
+        <ul>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">percent</code>
+            <span class="tablet:col-span-3">0 to 100</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span><span class="font-semibold">required</span></span>
+            <span class="tablet:col-span-5">How much is filled</span>
+          </li>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">figure</code>
+            <span class="tablet:col-span-3">text</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span><span class="font-semibold">required</span></span>
+            <span class="tablet:col-span-5">The big number beside it</span>
+          </li>
+          <li class="grid gap-1 tablet:grid-cols-12 tablet:gap-3 border-t border-line py-3">
+            <code class="font-sans font-semibold tablet:col-span-2">caption</code>
+            <span class="tablet:col-span-3">text</span>
+            <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span><span class="font-semibold">required</span></span>
+            <span class="tablet:col-span-5">The words under the number</span>
+          </li>
+        </ul>
+      </div>
+      <pre class="font-sans text-small whitespace-pre-wrap rounded-control border border-line p-4"><code class="font-sans">&lt;ui-ring [percent]="38" figure="15" caption="tickers left" /&gt;</code></pre>
+    </section>
   </main>
 
   <!-- Menu on a phone: at most five items, the last is More -->

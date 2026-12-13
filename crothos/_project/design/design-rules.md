@@ -59,6 +59,16 @@ Numbers in columns use `tabular-nums`.
 
 Draw the phone first and add to it with `tablet:` and `desktop:`.
 
+## What a component takes
+
+Each component's inputs are on the sheet. The Angular component has exactly those, with the same names.
+
+- The same idea has the same name everywhere: `kind`, `size`, `label`, `heading`, `help`, `error`, `disabled`, `busy`.
+- Looks are a fixed choice, such as `good` or `bad`. No component takes a free colour, font or size.
+- The component adds the sign (✓, !, ▲, ▼) itself.
+- Phone, tablet and desktop are handled inside the component. A page passes nothing for them.
+- An input is added when a screen needs it, not in case one might.
+
 ## Never
 
 Square-bracket values (`bg-[#123456]`), colours in `style`, `fill` or `stroke`, a second font, or a component that isn't in the catalog. The mockup builder refuses the first two.
