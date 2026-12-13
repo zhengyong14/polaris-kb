@@ -1658,16 +1658,19 @@
             <code class="font-sans font-semibold tablet:col-span-2">rows</code>
             <span class="tablet:col-span-3">list</span>
             <span class="tablet:col-span-2"><span class="tablet:hidden text-quiet">Default: </span><span class="font-semibold">required</span></span>
-            <span class="tablet:col-span-5">The rows</span>
+            <span class="tablet:col-span-5">The rows, each with a value for every column’s key. A change is a number in percent: above 0 is ▲, below 0 is ▼, and 0 has no sign or colour</span>
           </li>
         </ul>
-        <p class="border-t border-line py-3"><span class="text-quiet">Goes inside:</span> a template for a cell that holds a tag or a small button</p>
+        <p class="border-t border-line py-3"><span class="text-quiet">Goes inside:</span> a template for each column whose cells hold a tag or a small button, marked uiCell with the column’s key. It gets the row</p>
       </div>
       <pre class="font-sans text-small whitespace-pre-wrap rounded-control border border-line p-4"><code class="font-sans">&lt;ui-table [rows]="tickers" [columns]="[
   { key: 'ticker', label: 'Ticker' },
   { key: 'close', label: 'Close', kind: 'number' },
-  { key: 'change', label: 'Change', kind: 'change' }
-]" /&gt;</code></pre>
+  { key: 'change', label: 'Change', kind: 'change' },
+  { key: 'alert', label: 'Alert' }
+]"&gt;
+  &lt;ng-template uiCell="alert" let-row&gt;&lt;ui-status-tag kind="good"&gt;{{ row.alert }}&lt;/ui-status-tag&gt;&lt;/ng-template&gt;
+&lt;/ui-table&gt;</code></pre>
     </section>
 
     <section id="status-tag" class="flex flex-col gap-4 border-t border-line pt-5">
