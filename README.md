@@ -14,6 +14,7 @@ The knowledge base for projects driven by the [polaris](https://github.com/zheng
     plan.md
     reviews/         code and SQL reviews; reviews/sql/ holds check and revert scripts
     testing/         test-cases.md, evidence/, reports/
+    web/             the frontend: its own project.yaml, screens.md, mockups/, plan.md, testing/
   TEST-REPORTS.md    every test report, newest first
 ```
 
@@ -22,6 +23,8 @@ The knowledge base for projects driven by the [polaris](https://github.com/zheng
 A feature folder is the date the feature started plus a name of two to four words. The date never changes. Everywhere else (commit messages, code branches, talking to Claude) use the name without the date, e.g. `core`.
 
 Stages: initiated, requirement, planning, development, testing, closed.
+
+Frontend stages, in `web/project.yaml`: mockup, waiting, refine, development, testing, closed.
 
 ## Rules
 
